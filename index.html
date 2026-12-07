@@ -6798,5 +6798,36 @@ html body .sidebar .fo-sidebar-list > button:not(.active) span:not(#a):not(#b){c
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
 })();
 </script>
+<script id="__xy_tab_order__">
+(function(){
+  function tabs(){
+    var out=[];
+    var bs=document.querySelectorAll('button');
+    for(var i=0;i<bs.length;i++){
+      var b=bs[i];
+      if(b.getBoundingClientRect().top>=320) continue;
+      var t=(b.innerText||'').trim().split('\n')[0];
+      if(t) out.push({t:t,el:b});
+    }
+    return out;
+  }
+  function find(name,list){ for(var i=0;i<list.length;i++){ if(list[i].t===name) return list[i].el; } return null; }
+  function paint(){
+    var active=document.querySelector('.sidebar .menu-row.is-active');
+    var label=active?(active.innerText||'').trim():'';
+    if(label.indexOf('包裹管理')<0) return;
+    var list=tabs();
+    var hidden=find('到仓件',list);
+    if(hidden){ hidden.setAttribute('data-xy-hid','1'); hidden.style.setProperty('display','none','important'); }
+    var recv=find('已收货',list), mov=find('移库中',list);
+    if(recv&&mov&&recv.parentNode===mov.parentNode&&recv.nextElementSibling!==mov){
+      recv.parentNode.insertBefore(mov,recv.nextElementSibling);
+    }
+  }
+  setInterval(paint,250);
+  document.addEventListener('click',function(){setTimeout(paint,120);},true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
+})();
+</script>
 </body>
 </html>
