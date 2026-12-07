@@ -6182,6 +6182,19 @@ html body .batch-prealert-page .xy-up:not(#a):not(#b){display:flex;align-items:c
 html body .batch-prealert-page .xy-up small:not(#a):not(#b){margin-left:auto;color:#98a2b3;font-size:12px}
 html body .batch-prealert-page .xy-pf-footer:not(#a):not(#b){display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #eef2f7}
 html body .batch-prealert-page .xy-pf-tip:not(#a):not(#b){margin-top:10px;color:#1f7a4d;font-size:12px}
+/* 预报弹框 */
+html body .xy-pf-modal:not(#a):not(#b){position:fixed;inset:0;z-index:2147483000;background:rgba(15,35,52,.45);display:flex;align-items:center;justify-content:center;padding:24px}
+html body .xy-pf-dialog:not(#a):not(#b){width:520px;max-width:100%;background:#fff;border-radius:14px;box-shadow:0 24px 60px rgba(16,40,60,.24);display:flex;flex-direction:column;max-height:90vh}
+html body .xy-pf-head:not(#a):not(#b){display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #eef2f7}
+html body .xy-pf-head strong:not(#a):not(#b){font-size:15px;color:#173d5b}
+html body .xy-pf-x:not(#a):not(#b){border:0;background:transparent;font-size:20px;line-height:1;color:#8aa0b2;cursor:pointer}
+html body .xy-pf-body:not(#a):not(#b){padding:18px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;overflow:auto}
+html body .xy-pf-field:not(#a):not(#b){display:flex;flex-direction:column;gap:6px;font-size:12px;color:#475467}
+html body .xy-pf-field em:not(#a):not(#b){color:#e5484d;font-style:normal}
+html body .xy-pf-field input:not(#a):not(#b),html body .xy-pf-field select:not(#a):not(#b){width:100%;box-sizing:border-box;height:34px;border:1px solid #d7e2ea;border-radius:8px;padding:0 10px;font-size:13px;color:#173d5b;background:#fff;outline:none}
+html body .xy-pf-field select:disabled:not(#a):not(#b){background:#f3f6f9;color:#98a2b3;cursor:not-allowed}
+html body .xy-pf-actions:not(#a):not(#b){display:flex;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid #eef2f7}
+html body .xy-pf-msg:not(#a):not(#b){grid-column:1/-1;color:#e5484d;font-size:12px}
 </style>
 <script id="__xy_emp_icon_white__">
 (function(){
@@ -6828,6 +6841,48 @@ html body .batch-prealert-page .xy-pf-tip:not(#a):not(#b){margin-top:10px;color:
   }
   setInterval(build,300);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',build); else build();
+})();
+</script>
+<script id="__xy_prealert_modal__">
+(function(){
+  var overlay=null;
+  function openModal(){
+    if(overlay) return;
+    overlay=document.createElement('div');
+    overlay.className='xy-pf-modal';
+    overlay.innerHTML=''
+      +'<div class="xy-pf-dialog" role="dialog" aria-modal="true" aria-label="预报">'
+      +'  <header class="xy-pf-head"><strong>预报</strong><button type="button" class="xy-pf-x" aria-label="关闭">×</button></header>'
+      +'  <div class="xy-pf-body">'
+      +'    <label class="xy-pf-field"><span>包裹订单号 <em>*</em></span><input class="xy-pf-order" type="text" placeholder="请输入包裹订单号"></label>'
+      +'    <label class="xy-pf-field"><span>类型 <em>*</em></span><select><option value="">请选择类型</option><option>普货</option><option>敏感</option><option>纺织品</option><option>带电</option></select></label>'
+      +'    <label class="xy-pf-field"><span>预报状态 <em>*</em></span><select class="xy-pf-status"><option>未预报</option><option selected>已预报</option></select></label>'
+      +'    <label class="xy-pf-field"><span>起始仓</span><select disabled><option selected>深圳集运仓</option></select></label>'
+      +'    <label class="xy-pf-field"><span>托盘ID</span><input type="text" placeholder="请输入托盘ID"></label>'
+      +'  </div>'
+      +'  <footer class="xy-pf-actions"><button type="button" class="btn btn-secondary xy-pf-cancel">取消</button><button type="button" class="btn btn-primary xy-pf-ok">确定</button></footer>'
+      +'</div>';
+    document.body.appendChild(overlay);
+    overlay.addEventListener('click',function(e){ if(e.target===overlay) close(); });
+    overlay.querySelector('.xy-pf-x').addEventListener('click',close);
+    overlay.querySelector('.xy-pf-cancel').addEventListener('click',close);
+    overlay.querySelector('.xy-pf-ok').addEventListener('click',function(){
+      var order=overlay.querySelector('.xy-pf-order').value.trim();
+      var tip=overlay.querySelector('.xy-pf-msg');
+      if(!order){ if(!tip){tip=document.createElement('div');tip.className='xy-pf-msg';overlay.querySelector('.xy-pf-body').appendChild(tip);} tip.textContent='请输入包裹订单号'; return; }
+      close();
+    });
+  }
+  function close(){ if(overlay&&overlay.parentNode){overlay.parentNode.removeChild(overlay); overlay=null;} }
+  document.addEventListener('click',function(e){
+    var b=e.target&&e.target.closest?e.target.closest('button'):null;
+    if(!b) return;
+    if((b.innerText||'').trim()!=='批量预报') return;
+    if(b.closest('.batch-prealert-page')) return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    openModal();
+  },true);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
 })();
 </script>
 </body>
