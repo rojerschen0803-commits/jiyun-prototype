@@ -6167,6 +6167,10 @@ html body .sidebar .menu-row.menu-main:not(.is-active):not(#a):not(#b),
 html body .sidebar .fo-sidebar-list > button:not(.active):not(#a):not(#b){color:#173d5b !important;font-weight:500 !important}
 html body .sidebar .menu-row.menu-main:not(.is-active) span:not(#a):not(#b),
 html body .sidebar .fo-sidebar-list > button:not(.active) span:not(#a):not(#b){color:#173d5b !important}
+/* 包裹清单：普货/敏货标签 */
+html body .figma-package-manifest-cell .cell-pair b.xy-tag:not(#a):not(#b){display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:4px;font-size:12px;font-weight:500;line-height:1;border:1px solid transparent;white-space:nowrap}
+html body .figma-package-manifest-cell .xy-tag-general:not(#a):not(#b){color:#1f5f8b;background:#eef5fb;border-color:#d3e3f0}
+html body .figma-package-manifest-cell .xy-tag-sensitive:not(#a):not(#b){color:#b54708;background:#fff4e5;border-color:#fcd9b0}
 </style>
 <script id="__xy_emp_icon_white__">
 (function(){
@@ -6826,6 +6830,28 @@ html body .sidebar .fo-sidebar-list > button:not(.active) span:not(#a):not(#b){c
   }
   setInterval(paint,250);
   document.addEventListener('click',function(){setTimeout(paint,120);},true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
+})();
+</script>
+<script id="__xy_goods_tag__">
+(function(){
+  function paint(){
+    var cells=document.querySelectorAll('.figma-package-manifest-cell .cell-pair');
+    for(var i=0;i<cells.length;i++){
+      var cp=cells[i];
+      var em=cp.querySelector('em'), b=cp.querySelector('b');
+      if(!em||!b) continue;
+      if((em.textContent||'').trim()!=='属性') continue;
+      var t=(b.textContent||'').trim();
+      if(b.getAttribute('data-xy-tag')===t) continue;
+      b.classList.remove('xy-tag','xy-tag-general','xy-tag-sensitive');
+      if(t==='普货'){ b.classList.add('xy-tag','xy-tag-general'); }
+      else if(t==='敏感'||t==='敏货'){ b.classList.add('xy-tag','xy-tag-sensitive'); }
+      b.setAttribute('data-xy-tag',t);
+    }
+  }
+  setInterval(paint,300);
+  document.addEventListener('click',function(){setTimeout(paint,100);},true);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
 })();
 </script>
