@@ -6825,8 +6825,16 @@ html body .figma-package-manifest-cell .xy-manifest-photo-pair b.xy-manifest-pho
     var label=active?(active.innerText||'').trim():'';
     if(label.indexOf('包裹管理')<0) return;
     var list=tabs();
-    var hidden=find('到仓件',list);
-    if(hidden){ hidden.setAttribute('data-xy-hid','1'); hidden.style.setProperty('display','none','important'); }
+    var hideNames=['到仓件','已收货'];
+    for(var n=0;n<hideNames.length;n++){
+      var hd=find(hideNames[n],list);
+      if(!hd) continue;
+      if(hd.classList.contains('active')){
+        for(var j=0;j<list.length;j++){ if(list[j].t.indexOf('全部')===0){ list[j].el.click(); break; } }
+      }
+      hd.setAttribute('data-xy-hid','1');
+      hd.style.setProperty('display','none','important');
+    }
     var recv=find('已收货',list), mov=find('移库中',list);
     if(recv&&mov&&recv.parentNode===mov.parentNode&&recv.nextElementSibling!==mov){
       recv.parentNode.insertBefore(mov,recv.nextElementSibling);
