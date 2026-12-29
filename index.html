@@ -6910,5 +6910,53 @@ html body .figma-package-manifest-cell .xy-manifest-photo-pair b.xy-manifest-pho
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
 })();
 </script>
+<script id="__xy_blank_dash__">
+(function(){
+  var NB='\u00A0';
+  var SKIP={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,OPTION:1,SELECT:1,INPUT:1,CODE:1,PRE:1};
+  var busy=false;
+  function isInteractive(el){
+    while(el && el!==document.body){
+      var tag=el.tagName;
+      if(tag==='BUTTON'||tag==='A'||tag==='LABEL'||tag==='SELECT'||tag==='TEXTAREA'||tag==='INPUT') return true;
+      var role=el.getAttribute&&el.getAttribute('role');
+      if(role==='button'||role==='tab'||role==='menuitem'||role==='switch'||role==='checkbox'||role==='option') return true;
+      if(el.isContentEditable) return true;
+      el=el.parentElement;
+    }
+    return false;
+  }
+  function paint(){
+    busy=false;
+    var root=document.body;
+    if(!root) return;
+    var walker=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    var list=[]; var n;
+    while((n=walker.nextNode())){ list.push(n); }
+    for(var i=0;i<list.length;i++){
+      var node=list[i];
+      if((node.nodeValue||'').trim()!=='-') continue;
+      var p=node.parentElement;
+      if(!p) continue;
+      if(SKIP[p.tagName]) continue;
+      if(p.closest && p.closest('svg,.pagination,.cf-stepper,[data-xy-keep-dash]')) continue;
+      if(isInteractive(p)) continue;
+      node.nodeValue=NB;
+    }
+  }
+  function schedule(){
+    if(busy) return;
+    busy=true;
+    requestAnimationFrame(paint);
+  }
+  try{
+    new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true});
+  }catch(e){}
+  setInterval(paint,380);
+  document.addEventListener('click',function(){setTimeout(paint,120);},true);
+  document.addEventListener('change',function(){setTimeout(paint,120);},true);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',paint); else paint();
+})();
+</script>
 </body>
 </html>
