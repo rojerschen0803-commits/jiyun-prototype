@@ -6177,6 +6177,10 @@ html body .figma-package-manifest-cell .xy-manifest-photo-pair b.xy-manifest-pho
 html body .figma-package-manifest-cell .xy-manifest-photo-pair b.xy-manifest-photo-ico:not(#a):not(#b)>svg{width:14px;height:14px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:1.75}
 html body .sidebar .menu-node.menu-level-0 > .menu-row.menu-main.is-active:not(#a):not(#b)::before{display:none!important;content:none!important}
 html body .page-slot.page-declaration-info > .page-top-filter-host:not(#a):not(#b),html body .page-slot.page-remote-area-query > .content-stack:not(#a):not(#b),html body .page-slot.page-freight-query > .content-stack:not(#a):not(#b){margin-top:4px!important}
+/* xy-fix-remote-filter-buttons */
+/* 物流-偏远地区查询：查询/重置按钮保持同一行，避免换行 */
+html body [data-figma-consolidation="true"] .remote-query-filter-grid{flex-wrap:nowrap!important;max-width:none!important;}
+html body [data-figma-consolidation="true"] .remote-query-filter-grid > .btn{flex:0 0 auto!important;white-space:nowrap!important;}
 </style>
 <script id="__xy_emp_icon_white__">
 (function(){
